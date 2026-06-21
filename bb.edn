@@ -1,0 +1,23 @@
+{:min-bb-version "1.4.0"
+ :paths ["src" "resources" "test"]
+ :deps {com.github.seancorfield/next.jdbc {:mvn/version "1.3.939"}
+        hiccup/hiccup {:mvn/version "2.0.0-RC3"}
+        metosin/reitit {:mvn/version "0.7.2"}
+        ring/ring-core {:mvn/version "1.13.0"}
+        ring/ring-jetty-adapter {:mvn/version "1.13.0"}
+        org.postgresql/postgresql {:mvn/version "42.7.3"}
+        org.clojure/tools.logging {:mvn/version "1.3.0"}
+        ch.qos.logback/logback-classic {:mvn/version "1.5.6"}}
+ :tasks
+ {run-server
+  (do
+    (println "Starting Bunker Maritime Automation Server on http://localhost:8080 ...")
+    ((requiring-resolve 'bunker.core/-main)))
+
+  test
+  (do
+    (require 'bunker.core-test)
+    (let [results ((requiring-resolve 'clojure.test/run-tests) 'bunker.core-test)]
+      (System/exit (if (and (zero? (:fail results))
+                            (zero? (:error results)))
+                     0 1))))}}
